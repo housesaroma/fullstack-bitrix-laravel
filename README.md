@@ -37,16 +37,20 @@ GET /api/products?category_id=12&price_min=1000&price_max=50000&in_stock=1&per_p
 
 ### Запуск (локально)
 
+Требуется PHP 8.2+ и Composer. На Windows без глобального PHP можно использовать portable-инструменты из `tools/` (см. скрипт `scripts/setup-windows.ps1` в репозитории).
+
 ```bash
 cd laravel
 composer install
-cp .env.example .env
+cp .env.example .env   # Windows: copy .env.example .env
 php artisan key:generate
 php artisan migrate
+php artisan db:seed
+php artisan test
 php artisan serve
 ```
 
-Требуется PHP 8.2+ и MySQL/PostgreSQL.
+По умолчанию используется SQLite (`database/database.sqlite`). Для MySQL — измените `DB_*` в `.env`.
 
 ### Ключевые решения
 

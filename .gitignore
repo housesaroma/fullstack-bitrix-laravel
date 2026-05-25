@@ -8,3 +8,7 @@ laravel/vendor/
 laravel/.env
 laravel/storage/
 laravel/bootstrap/cache/
+laravel/database/database.sqlite
+tools/php/
+tools/composer/
+laravel-old/
